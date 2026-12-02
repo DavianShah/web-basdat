@@ -1,0 +1,21 @@
+# PHP
+/vendor/
+
+# env
+.env
+
+# misc
+.DS_Store
+*.pem
+*.log
+
+# prisma tooling (dipakai hanya untuk mengelola migration SQL Fase 3)
+/node_modules
+
+# artefak tooling lokal
+.claude/
+.playwright-mcp/
+review/
+qa/screenshots/
+docs/DESIGNNNN/
+mobile-*.png

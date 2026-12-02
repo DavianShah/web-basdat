@@ -1,0 +1,15 @@
+# Konfigurasi Apache untuk aplikasi IPB Robotic Club.
+# Header keamanan (X-Frame-Options, X-Content-Type-Options, Referrer-Policy)
+# dikirim dari PHP di public/index.php agar tidak bergantung pada mod_headers Apache.
+
+# Jangan tampilkan error PHP; catat ke log Apache sebagai gantinya.
+php_flag display_errors Off
+php_flag display_startup_errors Off
+php_value error_reporting E_ALL
+php_flag log_errors On
+
+# Front controller: semua path yang bukan file/ direktori nyata diarahkan ke index.php.
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
